@@ -106,7 +106,7 @@ return {
 	),
 	s(
 		{ trig = "e;", snippetType = "autosnippet", desc = "varepsilon", wordTrig = false },
-		{ t("\\varepsilon ") },
+		{ t("\\varepsilon") },
 		{ condition = in_math }
 	),
 	s(
@@ -242,6 +242,11 @@ return {
 		{ t("\\mathbb{Q}") },
 		{ condition = in_math }
 	),
+	s(
+		{ trig = "deg", snippetType = "autosnippet", desc = "angulo", wordTrig = false },
+		{ t("\\degree") },
+		{ condition = in_math }
+	),
 	--
 	-- ++ mathcal
 	s(
@@ -362,8 +367,8 @@ return {
 		{ condition = in_math }
 	),
 	s(
-		{ trig = "neg", snippetType = "autosnippet", desc = "not a member", wordTrig = false },
-		{ t("\\neq ") },
+		{ trig = "neg", snippetType = "autosnippet", desc = "negacion", wordTrig = false },
+		{ t("\\neg ") },
 		{ condition = in_math }
 	),
 	s(
@@ -797,6 +802,13 @@ return {
 		wordTrig = false,
 	}, { t("\\exp \\left("), vis(1, "x"), t("\\right)"), i(2) }, { condition = in_math }),
 	s({
+		trig = "\\lim",
+		snippetType = "autosnippet",
+		priority = 2000,
+		desc = "Limite",
+		wordTrig = false,
+	}, fmta([[\lim <>]], { vis(1, "f(x)") }), { condition = in_math }),
+	s({
 		trig = "lim",
 		snippetType = "autosnippet",
 		desc = "Limite",
@@ -981,24 +993,105 @@ return {
 	),
 
 	-- == Acentos (postfix: xhat, \alphavec, (A\cup B)bar) ==
-	wrap_postfix({ trig = "hat", wrap = function(e) return { t("\\hat{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "vec", wrap = function(e) return { t("\\vec{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "bar", wrap = function(e) return { t("\\bar{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "dott", wrap = function(e) return { t("\\dot{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "tld", wrap = function(e) return { t("\\tilde{" .. e .. "}") } end }),
+	wrap_postfix({
+		trig = "hat",
+		wrap = function(e)
+			return { t("\\hat{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "vec",
+		wrap = function(e)
+			return { t("\\vec{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "bar",
+		wrap = function(e)
+			return { t("\\bar{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "dott",
+		wrap = function(e)
+			return { t("\\dot{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "tld",
+		wrap = function(e)
+			return { t("\\tilde{" .. e .. "}") }
+		end,
+	}),
 
 	-- == Envolver la expresion anterior (postfix). Pegado = envolver, con espacio = snippet normal ==
-	wrap_postfix({ trig = "sq", wrap = function(e) return { t("\\sqrt{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "mbb", wrap = function(e) return { t("\\mathbb{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "mcal", wrap = function(e) return { t("\\mathcal{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "mscr", wrap = function(e) return { t("\\mathscr{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "mfrak", wrap = function(e) return { t("\\mathfrak{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "mrm", wrap = function(e) return { t("\\mathrm{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "oline", wrap = function(e) return { t("\\overline{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "uline", wrap = function(e) return { t("\\underline{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "box", wrap = function(e) return { t("\\boxed{" .. e .. "}") } end }),
-	wrap_postfix({ trig = "floor", wrap = function(e) return { t("\\lfloor " .. e .. " \\rfloor") } end }),
-	wrap_postfix({ trig = "nom", exclude = { "binom" }, wrap = function(e) return { t("\\left\\| " .. e .. " \\right\\|") } end }),
+	wrap_postfix({
+		trig = "sq",
+		wrap = function(e)
+			return { t("\\sqrt{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "mbb",
+		wrap = function(e)
+			return { t("\\mathbb{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "mcal",
+		wrap = function(e)
+			return { t("\\mathcal{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "mscr",
+		wrap = function(e)
+			return { t("\\mathscr{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "mfrak",
+		wrap = function(e)
+			return { t("\\mathfrak{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "mrm",
+		wrap = function(e)
+			return { t("\\mathrm{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "oline",
+		wrap = function(e)
+			return { t("\\overline{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "uline",
+		wrap = function(e)
+			return { t("\\underline{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "box",
+		wrap = function(e)
+			return { t("\\boxed{" .. e .. "}") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "floor",
+		wrap = function(e)
+			return { t("\\lfloor " .. e .. " \\rfloor") }
+		end,
+	}),
+	wrap_postfix({
+		trig = "nom",
+		exclude = { "binom" },
+		wrap = function(e)
+			return { t("\\left\\| " .. e .. " \\right\\|") }
+		end,
+	}),
 	wrap_postfix({
 		trig = "binom",
 		wrap = function(e)
@@ -1094,7 +1187,7 @@ return {
 	-- == Herramientas Latex y formatting ==
 	s(
 		{ trig = '""', snippetType = "autosnippet", desc = "text", wordTrig = false },
-		{ t("\\text{ "), vis(1), t(" }"), i(2) },
+		{ t("\\text{  "), vis(1), t("}"), i(2) },
 		{ condition = in_math }
 	),
 	s(

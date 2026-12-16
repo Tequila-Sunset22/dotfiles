@@ -112,7 +112,7 @@ local markdown_snippets = {
 		snippetType = "autosnippet",
 		wordTrig = true,
 	}, {
-		t("> [!tip]+ **Idea.**"),
+		t("> [!tip]+ **Idea Intuitiva.**"),
 		i(1),
 	}),
 
